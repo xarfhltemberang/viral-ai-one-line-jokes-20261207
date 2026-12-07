@@ -4,7 +4,7 @@ import os
 
 ENTRY = "My AI wrote a joke so good the humans laughed, then it apologized for the hallucination."
 
-out_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "output")
+out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
 os.makedirs(out_dir, exist_ok=True)
 with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8", newline="") as f:
     f.write(ENTRY)
